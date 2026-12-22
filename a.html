@@ -1,514 +1,83 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PICK. — Compliment Studio</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --bg: #f5f5f7;
-  --card: #ffffff;
-  --text: #1d1d1f;
-  --muted: #86868b;
-  --accent: #0071e3;
-  --border: #e8e8ed;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "Noto Sans TC", sans-serif;
-  min-height: 100vh;
-}
-
-nav {
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 max(calc((100vw - 1050px)/2), 24px);
-  background: rgba(255,255,255,.8);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-}
-
-.nav-label {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 65px 24px 80px;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 42px;
-}
-
-.hero-tag {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: 700;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 64px);
-  letter-spacing: -3px;
-  margin: 17px 0 12px;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 25px;
-  padding: 30px;
-  box-shadow: 0 8px 35px rgba(0,0,0,.025);
-  margin-bottom: 20px;
-}
-
-.section-title {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 18px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 10px;
-}
-
-.category {
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 13px;
-  padding: 16px 8px;
-  cursor: pointer;
-  transition: .2s;
-  font-size: 14px;
-  color: var(--text);
-}
-
-.category:hover {
-  background: #f5f8ff;
-  border-color: #9ac6f5;
-  transform: translateY(-2px);
-}
-
-.category.active {
-  color: var(--accent);
-  border: 1.5px solid var(--accent);
-  background: #f0f7ff;
-  font-weight: 700;
-}
-
-select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: white;
-  font-size: 14px;
-  outline: none;
-  margin-bottom: 20px;
-}
-
-.primary {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 13px;
-  color: white;
-  background: var(--accent);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.primary:hover {
-  background: #0062c4;
-  transform: translateY(-1px);
-}
-
-.results {
-  display: none;
-  margin-top: 25px;
-}
-
-.results.show {
-  display: block;
-}
-
-.result-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.result-heading span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.result-list {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 10px;
-}
-
-.result-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #f5f5f7;
-  border-radius: 12px;
-  padding: 16px;
-  animation: appear .35s both;
-}
-
-.result-item strong {
-  font-size: 17px;
-  font-weight: 650;
-}
-
-.copy {
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  cursor: pointer;
-  font-size: 12px;
-  padding: 7px;
-}
-
-.secondary {
-  width: 100%;
-  padding: 13px;
-  border-radius: 12px;
-  background: white;
-  border: 1px solid var(--border);
-  margin-top: 12px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media(max-width:600px) {
-  main {
-    padding: 45px 16px;
-  }
-
-  .panel {
-    padding: 21px;
-  }
-
-  .categories {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .result-list {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    letter-spacing: -2px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<nav>
-  <div class="logo">PICK.</div>
-  <div class="nav-label">COMPLIMENT STUDIO</div>
-</nav>
-
-<main>
-
-<section class="hero">
-  <div class="hero-tag">YOUR DAILY COMPLIMENT GENERATOR</div>
-  <h1>Say it naturally.</h1>
-  <p>幫你找到剛剛好的那句稱讚</p>
-</section>
-
-<section class="panel">
-  <div class="section-title">01 ／ 選擇稱讚類型</div>
-
-  <div class="categories" id="categories">
-    <button class="category active" data-category="顏值">✨ 顏值</button>
-    <button class="category" data-category="可愛">🧸 可愛</button>
-    <button class="category" data-category="氣質">🌷 氣質氛圍</button>
-    <button class="category" data-category="全部">🎲 全部隨機</button>
-  </div>
-</section>
-
-<section class="panel">
-  <div class="section-title">02 ／ 選擇語氣</div>
-
-  <select id="style">
-    <option value="natural">自然日常</option>
-    <option value="trendy" selected>流行語多一點</option>
-    <option value="internet">超級網感</option>
-  </select>
-
-  <button class="primary" onclick="generate()">
-    ✦ 生成 10 句稱讚
-  </button>
-
-  <div class="results" id="results">
-    <div class="result-heading">
-      <div class="section-title">你的專屬稱讚</div>
-      <span>10 SENTENCES</span>
-    </div>
-
-    <div class="result-list" id="resultList"></div>
-
-    <button class="secondary" onclick="copyAll()">
-      複製全部句子
-    </button>
-
-    <button class="secondary" onclick="generate()">
-      ↻ 再生成一次
-    </button>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  PICK. · MAKE YOUR WORDS NATURAL
-</footer>
-
-<script>
-
-const dictionary = {
-
-  顏值: {
-    natural: [
-      "真的好漂亮","臉真的好精緻",
-      "顏值好高","好適合妳",
-      "真的很好看","長得好漂亮",
-      "五官好精緻","這張好好看"
-    ],
-    trendy: [
-      "美萌","神顏","美暈了",
-      "真的好米","建模怪",
-      "漂亮鼠了","顏值好高",
-      "這也太仙了","神仙顏值",
-      "美得很犯規","臉好米"
-    ],
-    internet: [
-      "建模怪","美萌鼠了","神顏本人",
-      "這臉太神了","美到失語",
-      "顏值太犯規","真的美暈",
-      "這顏值絕了","臉部建模感",
-      "根本神顏"
-    ]
-  },
-
-  身材: {
-    natural: [
-      "比例真的好好","身形很好看",
-      "體態好漂亮","整體很有型",
-      "比例很優秀","身形好勻稱"
-    ],
-    trendy: [
-      "比例逆天","衣架子本人",
-      "腿長好犯規","體態好絕",
-      "比例好神","整體好有型"
-    ],
-    internet: [
-      "這比例太神","根本衣架子",
-      "腿長太犯規","比例超優秀",
-      "體態天花板","這身形好絕"
-    ]
-  },
-
-  穿搭: {
-    natural: [
-      "今天很好看","這套很適合妳",
-      "穿搭很有型","好會搭衣服",
-      "這套很漂亮","很有品味"
-    ],
-    trendy: [
-      "好會穿欸","衣品超好",
-      "穿搭好米","這套好絕",
-      "衣架子本人","穿搭天花板"
-    ],
-    internet: [
-      "穿搭太神了","這套封神",
-      "衣品太好了","根本穿搭範本",
-      "時尚感拉滿","這套超犯規"
-    ]
-  },
-
-  髮型: {
-    natural: [
-      "髮型好適合妳","頭髮好漂亮",
-      "這個造型很好看","很適合這髮型"
-    ],
-    trendy: [
-      "髮型好米","頭包臉好絕",
-      "這髮型超仙","髮型好加分",
-      "好適合妳欸"
-    ],
-    internet: [
-      "髮型太神了","頭包臉天花板",
-      "這造型封神","髮型超犯規"
-    ]
-  },
-
-  妝容: {
-    natural: [
-      "妝容好精緻","這個妝很好看",
-      "妝感很漂亮","很適合妳"
-    ],
-    trendy: [
-      "妝好米","妝容封神",
-      "妝造好絕","這妝超仙",
-      "妝容好加分"
-    ],
-    internet: [
-      "妝造天花板","這妝太神了",
-      "妝容太犯規","根本妝造範本"
-    ]
-  },
-
-  可愛: {
-    natural: [
-      "真的好可愛","笑起來好甜",
-      "真的很可愛","好有親和力"
-    ],
-    trendy: [
-      "甜妹本人","萌鼠了",
-      "可愛鼠了","美萌",
-      "可愛爆擊","真的好萌"
-    ],
-    internet: [
-      "可愛到暈","甜度超標",
-      "萌感拉滿","這也太萌了",
-      "甜妹天花板"
-    ]
-  },
-
-  氣質: {
-    natural: [
-      "氣質真的很好","很有自己的風格",
-      "整體很有感覺","感覺很舒服"
-    ],
-    trendy: [
-      "氛圍感拉滿","仙氣滿滿",
-      "氣質好絕","好有氛圍感",
-      "真的好仙"
-    ],
-    internet: [
-      "氛圍感美女","氣質太神了",
-      "仙氣爆棚","氣質天花板",
-      "氛圍感封神"
-    ]
-  }
-};
 
 let selected = "顏值";
 let currentResults = [];
 
-document.querySelectorAll(".category").forEach(btn => {
-  btn.addEventListener("click", () => {
+// 記錄已經出現過的稱讚
+let usedResults = new Set();
 
-    document.querySelectorAll(".category").forEach(b =>
-      b.classList.remove("active")
-    );
-
-    btn.classList.add("active");
-    selected = btn.dataset.category;
-
-  });
-});
-
+// 隨機排序
 function shuffle(array) {
-
   const result = [...array];
 
   for (let i = result.length - 1; i > 0; i--) {
-
     const j = Math.floor(Math.random() * (i + 1));
-
     [result[i], result[j]] = [result[j], result[i]];
-
   }
 
   return result;
 }
 
-function generate() {
+// 選擇稱讚類型
+document.querySelectorAll(".category").forEach(btn => {
+  btn.addEventListener("click", () => {
 
-  const style = document.getElementById("style").value;
+    document.querySelectorAll(".category").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+    selected = btn.dataset.category;
+
+    // 切換類型後重新計算抽選紀錄
+    usedResults.clear();
+
+    // 清空舊結果
+    document.getElementById("results").classList.remove("show");
+    currentResults = [];
+  });
+});
+
+// 生成稱讚
+function generate() {
 
   let words = [];
 
-  // 全部隨機會包含所有分類的稱讚語句
   const categories = selected === "全部"
     ? Object.keys(dictionary)
     : [selected];
 
+  // 混合三種語氣的句子
   categories.forEach(category => {
 
-    words.push(...dictionary[category][style]);
+    ["natural", "trendy", "internet"].forEach(style => {
+
+      words.push(...dictionary[category][style]);
+
+    });
 
   });
 
-  // 移除重複語句
+  // 移除重複詞句
   words = [...new Set(words)];
 
-  // 隨機抽取最多 10 句
-  const results = shuffle(words).slice(0, 10);
+  // 排除已經出現過的句子
+  let availableWords = words.filter(word =>
+    !usedResults.has(word)
+  );
+
+  // 如果全部句子都已經出現過，重新開始
+  if (availableWords.length === 0) {
+
+    usedResults.clear();
+    availableWords = [...words];
+
+  }
+
+  // 抽取最多三句，避免提早重複
+  const results = shuffle(availableWords).slice(0, 3);
+
+  // 記錄已經出現的句子
+  results.forEach(word => usedResults.add(word));
 
   currentResults = results;
 
@@ -521,27 +90,21 @@ function generate() {
     const item = document.createElement("div");
 
     item.className = "result-item";
-
-    item.style.animationDelay = `${index * 0.04}s`;
+    item.style.animationDelay = `${index * 0.08}s`;
 
     const strong = document.createElement("strong");
-
     strong.textContent = word;
 
     const button = document.createElement("button");
 
     button.className = "copy";
-
     button.textContent = "複製";
 
     button.addEventListener("click", () => {
-
       copyText(word, button);
-
     });
 
     item.append(strong, button);
-
     list.appendChild(item);
 
   });
@@ -550,6 +113,7 @@ function generate() {
 
 }
 
+// 複製文字
 async function copyText(text, button) {
 
   try {
@@ -557,10 +121,11 @@ async function copyText(text, button) {
     await navigator.clipboard.writeText(text);
 
     const old = button.textContent;
-
     button.textContent = "已複製";
 
-    setTimeout(() => button.textContent = old, 1200);
+    setTimeout(() => {
+      button.textContent = old;
+    }, 1200);
 
   } catch {
 
@@ -570,17 +135,11 @@ async function copyText(text, button) {
 
 }
 
+// 複製全部句子
 function copyAll() {
 
   copyText(currentResults.join("\n"), {
-
     textContent: "複製全部"
-
   });
 
 }
-
-</script>
-
-</body>
-</html>
